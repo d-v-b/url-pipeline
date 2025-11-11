@@ -1,0 +1,51 @@
+repos:
+-   repo: local
+    hooks:
+    -   id: lint
+        name: lint
+        entry: uv run --no-active scripts/lint.py
+        language: python
+        additional_dependencies: ["uv"]
+        pass_filenames: false
+        types: [text]
+        files: \.(md)$
+    -   id: format-abnf
+        name: Format ABNF
+        entry: uv run --no-active scripts/format_abnf.py
+        language: python
+        additional_dependencies: ["uv"]
+        pass_filenames: true
+        types: [markdown]
+    -   id: dprint
+        name: dprint fmt
+        entry: uv run --no-active dprint fmt
+        additional_dependencies: ["uv"]
+        language: python
+        pass_filenames: false
+        types: [text]
+    -   id: ruff-format
+        name: ruff format
+        entry: uv run --no-active ruff format
+        additional_dependencies: ["uv"]
+        language: python
+        types: [python]
+        pass_filenames: false
+    -   id: ruff-check
+        name: ruff check
+        entry: uv run --no-active ruff check --fix
+        additional_dependencies: ["uv"]
+        language: python
+        types: [python]
+        pass_filenames: false
+    -   id: ty-check
+        name: ty check
+        entry: uv run --no-active ty check
+        additional_dependencies: ["uv"]
+        language: python
+        types: [python]
+        pass_filenames: false
+-   repo: https://github.com/lycheeverse/lychee
+    rev: 1c9d591840d75e9db7f9886d3413fce7786913c9  # frozen: nightly
+    hooks:
+    -   id: lychee
+        args: ["--verbose", "."]

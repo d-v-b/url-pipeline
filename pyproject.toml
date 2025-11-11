@@ -1,0 +1,28 @@
+[project]
+name = "url-pipeline"
+version = "0"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "abnf>=2.4.0",
+  "dprint-py>=0.50.2.0",
+  "pre-commit>=4.4.0",
+  "ruff>=0.14.4",
+  "ty>=0.0.1a27",
+]
+
+[tool.ruff.lint]
+select = [
+  "C4",
+  "PTH",
+  "I",
+  "ANN",
+  "SIM",
+  "F",
+]
+
+[tool.ruff.format]
+docstring-code-format = true

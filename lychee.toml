@@ -1,0 +1,3 @@
+cache = true
+max_cache_age = "2d"
+cache_exclude_status = "500.."
