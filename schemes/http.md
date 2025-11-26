@@ -11,7 +11,7 @@ specified by
 ```abnf
 root-sub-url   =/ http-url
 http-url       =  "http" [ "s" ] ":" http-authority [ "/" http-path ] [ "?" query ]
-http-authority =  "//" 1*( pchar )
+http-authority =  "//" host [ ":" port ]
 http-path      =  *( pchar / "/" )
 ```
 
@@ -24,6 +24,7 @@ The resultant resource kind may be either `file` or `directory`.
 - `https://example.com/path/to/resource%20name`
 - `https://example.com/path/to/resource?query=value`
 - `https://example.com/path/to/?query=value`
+- `https://example.com/path/with:colon`
 - `https://server.example.com:1234/path/to/array`
 
 - `http://a`
@@ -33,6 +34,27 @@ The resultant resource kind may be either `file` or `directory`.
 - `http://example.com`
 
   Refers to the root of `example.com`.
+
+- `http://local%68ost`
+
+  Refers to the root of `localhost`.
+
+- `http://example.com:`
+
+  Refers to the root of `example.com`.
+
+- `http://192.168.10.1:1234`
+
+  Refers to the root of the host with IPv4 address `192.168.10.1` and port
+  number 1234.
+
+- `http://[::1]`
+
+  Refers to the root of the host with IPv6 address `::1`.
+
+- `http://[::ffff:127.0.0.1]`
+
+  Refers to the root of the host with IPv6 address `::ffff:7f00:1`.
 
 - `http://example.com/`
 

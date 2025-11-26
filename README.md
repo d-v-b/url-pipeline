@@ -226,6 +226,14 @@ pchar       = unreserved / pct-encoded / sub-delims / ":" / "@"
 unreserved  = ALPHA / DIGIT / "-" / "." / "_" / "~"
 sub-delims  = "!" / "$" / "&" / "'" / "(" / ")"
             / "*" / "+" / "," / ";" / "="
+host        = ipv4address
+            / ipv6address
+            / 1*( unreserved / pct-encoded )
+; For simplicity, a simplified (more permissive) definition of <host> is used.
+ipv4address = ipv4seg "." ipv4seg "." ipv4seg "." ipv4seg
+ipv4seg     = 1*3DIGIT
+ipv6address = "[" 3*( HEXDIG / ":" / "." ) "]"
+port        = *DIGIT
 ```
 
 The `vendor` must be some identifier that is unambiguously associated with the
