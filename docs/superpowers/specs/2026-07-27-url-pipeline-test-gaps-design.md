@@ -81,7 +81,9 @@ Convention: a new **optional** section per scheme file:
 
 Same bullet style as `## Examples`; each bullet followed by a prose line
 explaining why it is invalid. README.md gets an `### Invalid examples`
-subsection (under the Absolute URL syntax section) for pipeline-level cases.
+subsection in the Specification section (after Nonstandard schemes, since the
+pipeline-level cases include a nonstandard-scheme example) for structural
+negatives.
 
 Linter behavior: bullets under an "Invalid examples" heading must raise
 `ParseError` when parsed as `absolute-url-pipeline`. A negative example that
