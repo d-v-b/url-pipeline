@@ -586,6 +586,64 @@ def uppercase_schemes(example: str) -> str:
     return re.sub(r"((?:^|\|)\s*)([a-zA-Z][a-zA-Z0-9+.-]*)", repl, example)
 
 
+class ExampleEntry(typing.NamedTuple):
+    lineno: int
+    url: str
+    is_invalid: bool
+    equivalent_to: str | None
+    equivalent_to_above: bool
+
+
+def collect_example_entries(content: str) -> list[ExampleEntry]:
+    """Collects example bullets with their section context and equivalence claims.
+
+    Bullets under an "Invalid examples" heading are flagged `is_invalid`.
+    Under an "Examples" heading, an explanation paragraph beginning with
+    "Equivalent to the above" or "Equivalent to `<url>`" records an
+    equivalence claim.
+    """
+    lines = content.splitlines()
+    entries: list[ExampleEntry] = []
+    heading = ""
+    for i, line in enumerate(lines):
+        heading_match = re.match(r"^#+\s+(.*)", line)
+        if heading_match:
+            heading = heading_match.group(1).strip().lower()
+            continue
+        match = re.search(r"^- `([^`]+)`", line)
+        if match is None:
+            continue
+        example = match.group(1)
+        # Heuristic to avoid validating non-urls
+        if ":" not in example and "|" not in example:
+            continue
+        j = i + 1
+        while j < len(lines) and not lines[j].strip():
+            j += 1
+        description_lines = []
+        while j < len(lines) and lines[j].startswith("  ") and lines[j].strip():
+            description_lines.append(lines[j].strip())
+            j += 1
+        description = " ".join(description_lines)
+        equivalent_to = None
+        equivalent_to_above = False
+        if heading == "examples":
+            equivalent_to_above = description.startswith("Equivalent to the above")
+            target_match = re.match(r"^Equivalent to\s+`([^`]+)`", description)
+            if target_match:
+                equivalent_to = target_match.group(1)
+        entries.append(
+            ExampleEntry(
+                lineno=i + 1,
+                url=example,
+                is_invalid=heading == "invalid examples",
+                equivalent_to=equivalent_to,
+                equivalent_to_above=equivalent_to_above,
+            )
+        )
+    return entries
+
+
 def validate_url_examples(
     parsed_abnf: ParsedAbnf,
     source_location_manager: SourceLocationManager,
@@ -601,21 +659,29 @@ def validate_url_examples(
     covered_rules: set[str] = set()
 
     errors = False
-    # 3. Validate examples in all markdown files
     for path in all_paths:
         content = path.read_text("utf-8")
-        for i, line in enumerate(content.splitlines()):
-            match = re.search(r"^- `([^`]+)`", line)
-            if match is None:
-                continue
-            example = match.group(1)
-            # Heuristic to avoid validating non-urls
-            if ":" not in example and "|" not in example:
+        for entry in collect_example_entries(content):
+            if entry.is_invalid:
+                try:
+                    url_pipeline_rule.parse_all(entry.url)
+                except abnf.ParseError:
+                    if debug:
+                        print(
+                            f"Invalid example fails to parse as expected: {entry.url}"
+                        )
+                else:
+                    print_error(
+                        f"Invalid example unexpectedly parses\n{entry.url}",
+                        path=path,
+                        line=entry.lineno,
+                    )
+                    errors = True
                 continue
 
-            examples_to_check = [(example, False)]
-            example_upper = uppercase_schemes(example)
-            if example_upper != example:
+            examples_to_check = [(entry.url, False)]
+            example_upper = uppercase_schemes(entry.url)
+            if example_upper != entry.url:
                 examples_to_check.append((example_upper, True))
 
             for ex, is_upper in examples_to_check:
@@ -631,7 +697,7 @@ def validate_url_examples(
                     print_error(
                         f"Invalid URL example{' (uppercased)' if is_upper else ''}\n{ex}\n{'':<{e.start}}^",
                         path=path,
-                        line=i + 1,
+                        line=entry.lineno,
                     )
                     errors = True
 

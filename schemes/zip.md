@@ -48,6 +48,12 @@ leading slash is invalid.
   the `path/to/inner.zip` entry of the ZIP archive at the local filesystem path
   `/path/to/outer.zip`.
 
+## Invalid examples
+
+- `file:/path/to/archive.zip|zip://a`
+
+  Invalid: more than one leading slash before the `<zip-path>`.
+
 ## Resource kind
 
 If the path is empty or ends with `/`, the resultant resource kind is known
