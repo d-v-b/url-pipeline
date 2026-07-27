@@ -9,6 +9,7 @@ import typing
 
 import abnf
 import abnf.parser
+import normalize  # type: ignore[import-untyped]
 
 
 def print_error(
@@ -661,6 +662,7 @@ def validate_url_examples(
     errors = False
     for path in all_paths:
         content = path.read_text("utf-8")
+        previous_valid: ExampleEntry | None = None
         for entry in collect_example_entries(content):
             if entry.is_invalid:
                 try:
@@ -700,6 +702,61 @@ def validate_url_examples(
                         line=entry.lineno,
                     )
                     errors = True
+
+            target = None
+            if entry.equivalent_to_above:
+                if previous_valid is None:
+                    print_error(
+                        "'Equivalent to the above' has no previous example",
+                        path=path,
+                        line=entry.lineno,
+                    )
+                    errors = True
+                else:
+                    target = previous_valid.url
+            elif entry.equivalent_to is not None:
+                target = entry.equivalent_to
+                try:
+                    url_pipeline_rule.parse_all(target)
+                except abnf.ParseError:
+                    print_error(
+                        f"Equivalence target does not parse\n{target}",
+                        path=path,
+                        line=entry.lineno,
+                    )
+                    errors = True
+                    target = None
+
+            try:
+                normalized = normalize.normalize_url_pipeline(entry.url)
+                renormalized = normalize.normalize_url_pipeline(normalized)
+                normalized_target = (
+                    normalize.normalize_url_pipeline(target)
+                    if target is not None
+                    else None
+                )
+            except ValueError as e:
+                print_error(f"Normalization failed: {e}", path=path, line=entry.lineno)
+                errors = True
+            else:
+                if normalized != renormalized:
+                    print_error(
+                        f"Normalizer not idempotent\n{entry.url}\n"
+                        f"-> {normalized}\n-> {renormalized}",
+                        path=path,
+                        line=entry.lineno,
+                    )
+                    errors = True
+                if normalized_target is not None and normalized != normalized_target:
+                    print_error(
+                        "Equivalence claim not upheld by reference normalizer\n"
+                        f"{entry.url}\n  normalizes to {normalized}\n"
+                        f"{target}\n  normalizes to {normalized_target}",
+                        path=path,
+                        line=entry.lineno,
+                    )
+                    errors = True
+            previous_valid = entry
 
     for rule in Rule.rules():
         if rule.name not in covered_rules:
