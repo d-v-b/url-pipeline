@@ -33,14 +33,14 @@ leading slash is invalid.
 
   Refers to the root directory of the ZIP archive.
 
-- `file:/path/to/archive.zip|zip:a`
-
-  Refers to the `a` entry of the ZIP archive.
-
 - `file:/path/to/archive.zip|zip:/path/to/file.txt`
 
   Equivalent to `file:/path/to/archive.zip|zip:path/to/file.txt`; the leading
   `/` is ignored.
+
+- `file:/path/to/archive.zip|zip:a`
+
+  Refers to the `a` entry of the ZIP archive.
 
 - `file:/path/to/outer.zip|zip:path/to/inner.zip|zip:path/to/file.txt`
 
