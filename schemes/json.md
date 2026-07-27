@@ -62,6 +62,12 @@ The resultant [data resource kind](../README.md#data-resource-kinds) is an
   Refers to the member named `""` of the root object of the JSON document at
   `/path/to/data.json` on the local filesystem.
 
+## Invalid examples
+
+- `file:/path/to/data.json|json:x`
+
+  Invalid: a non-empty JSON Pointer must start with `/`.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/driver/json/index.html#json-TensorStoreUrl/json)

@@ -33,6 +33,12 @@ The resultant [data resource kind](../README.md#data-resource-kinds) is an
 
   Equivalent to the above.
 
+## Invalid examples
+
+- `file:/path/to/image.png|png:x`
+
+  Invalid: the `png:` scheme does not accept a path.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/driver/image/png/index.html#json-TensorStoreUrl/png)

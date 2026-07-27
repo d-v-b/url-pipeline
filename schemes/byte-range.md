@@ -37,6 +37,16 @@ The resultant [data resource kind](../README.md#data-resource-kinds) is a
 
   Refers to the byte range `[0, 1)` within the file at `/path/to/data`.
 
+## Invalid examples
+
+- `file:/path/to/data|byte-range:1000`
+
+  Invalid: both the start and end bounds are required.
+
+- `file:/path/to/data|byte-range:1000-`
+
+  Invalid: both the start and end bounds are required.
+
 ## Implementations
 
 - [Neuroglancer](https://neuroglancer-docs.web.app/datasource/byte_range/index.html)

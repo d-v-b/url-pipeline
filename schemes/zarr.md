@@ -71,6 +71,12 @@ The resultant resource kind may be either `array` or `array-group`.
   Refers to the Zarr v3 array or group at the path `a` within the Zarr hierarchy
   specified by the base URL.
 
+## Invalid examples
+
+- `file:///path/to/node.zarr/|zarr3://a`
+
+  Invalid: more than one leading slash before the `<zarr-path>`.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/driver/zarr3/index.html#json-KvStoreUrl/zarr3)

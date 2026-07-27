@@ -44,6 +44,12 @@ The resultant resource kind may be either `array` or `array-group`.
 
   Equivalent to the above.
 
+## Invalid examples
+
+- `file:///path/to/file.h5|hdf5://a`
+
+  Invalid: more than one leading slash before the `<hdf5-path>`.
+
 ## Implementations
 
 (None)

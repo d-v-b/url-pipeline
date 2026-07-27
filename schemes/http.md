@@ -60,6 +60,12 @@ The resultant resource kind may be either `file` or `directory`.
 
   Refers to the root of `example.com`.
 
+## Invalid examples
+
+- `http://`
+
+  Invalid: the host is required.
+
 ## Directory listing
 
 Implementations may choose to heuristically support list operations by detecting

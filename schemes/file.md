@@ -71,6 +71,12 @@ Otherwise, the resultant resource kind may be either `file` or `directory`.
   On other systems where such network shares not supported, the authority must
   be unspecified or equal to the empty string or `localhost`.
 
+## Invalid examples
+
+- `file://`
+
+  Invalid: a path is required.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/kvstore/file/index.html#json-KvStoreUrl/file)

@@ -33,6 +33,12 @@ The resultant [data resource kind](../README.md#data-resource-kinds) is an
 
   Equivalent to the above.
 
+## Invalid examples
+
+- `file:/path/to/image.bmp|bmp:x`
+
+  Invalid: the `bmp:` scheme does not accept a path.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/driver/image/bmp/index.html#json-TensorStoreUrl/bmp)

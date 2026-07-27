@@ -247,6 +247,39 @@ For example:
 
 - `a.b:?`
 
+### Invalid examples
+
+The following are **not** valid URL pipelines:
+
+- `path/no/scheme`
+
+  Invalid: a URL pipeline must begin with a scheme.
+
+- `file:/a|`
+
+  Invalid: a trailing `|` implies an empty adapter sub-URL.
+
+- `file:/a||zip:`
+
+  Invalid: sub-URLs must not be empty.
+
+- `|zip:`
+
+  Invalid: the root sub-URL must not be empty.
+
+- `file:/a#frag`
+
+  Invalid: fragment syntax is not currently supported.
+
+- `file:/a b`
+
+  Invalid: space characters are not permitted in URL pipelines.
+
+- `custom:x`
+
+  Invalid: `custom:` is not a standard scheme, and nonstandard schemes must
+  include a vendor prefix (e.g. `vendor.custom:`).
+
 ### Format auto-detection
 
 Implementations MAY support format auto-detection for certain adapter schemes.
