@@ -616,7 +616,7 @@ def collect_example_entries(content: str) -> list[ExampleEntry]:
             continue
         example = match.group(1)
         # Heuristic to avoid validating non-urls
-        if ":" not in example and "|" not in example:
+        if heading != "invalid examples" and ":" not in example and "|" not in example:
             continue
         j = i + 1
         while j < len(lines) and not lines[j].strip():
