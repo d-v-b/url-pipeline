@@ -31,27 +31,29 @@ constraints become grammar-enforced and thus testable as negative examples:
 - **schemes/zip.md**:
 
   ```abnf
-  zip-url  =  "zip" [ ":" [ "/" ] zip-path ]
-  zip-path =  [ pchar *( pchar / "/" ) ]
   ```
 
-  (Identical in shape to hdf5/n5.) Prose keeps "a leading `/` is ignored"; "more
-  than one leading slash is invalid" is now true of the grammar itself. Add
-  whatever examples the coverage checker demands for the new branches (e.g.
-  `file:/path/to/archive.zip|zip:` as an equivalence with `...|zip`).
+zip-url = "zip" [ ":" [ "/" ] zip-path ] zip-path = [ pchar *( pchar / "/" ) ]
+
+````
+(Identical in shape to hdf5/n5.) Prose keeps "a leading `/` is ignored"; "more
+than one leading slash is invalid" is now true of the grammar itself. Add
+whatever examples the coverage checker demands for the new branches (e.g.
+`file:/path/to/archive.zip|zip:` as an equivalence with `...|zip`).
 
 - **schemes/zarr.md**: same tightening for `zarr-path`:
 
   ```abnf
-  zarr-url  =  zarr-scheme [ ":" [ "/" ] zarr-path ]
-  zarr-path =  [ pchar *( pchar / "/" ) ]
-  ```
+````
 
-  Plus: add the missing prose sentence ("a leading `/` is ignored; more than one
-  leading slash is invalid") and add path-bearing examples
-  (`...|zarr3:path/to/array` and `...|zarr3:/path/to/array` as an equivalence
-  pair). zarr.md currently has zero non-empty-path examples; the tightened
-  grammar's coverage obligations require them anyway.
+zarr-url = zarr-scheme [ ":" [ "/" ] zarr-path ] zarr-path = [ pchar *( pchar /
+"/" ) ] ```
+
+Plus: add the missing prose sentence ("a leading `/` is ignored; more than one
+leading slash is invalid") and add path-bearing examples
+(`...|zarr3:path/to/array` and `...|zarr3:/path/to/array` as an equivalence
+pair). zarr.md currently has zero non-empty-path examples; the tightened
+grammar's coverage obligations require them anyway.
 
 Consistency edits so the equivalence harvester needs exactly two target forms:
 

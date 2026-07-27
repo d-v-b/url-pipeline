@@ -57,15 +57,15 @@ normalizer (`scripts/normalize.py`).
 - [ ] **Step 1: Tighten the zip grammar** — in `schemes/zip.md` replace
 
 ```abnf
-zip-url         =  "zip" [ ":" zip-path ]
-zip-path        =  *( pchar / "/" )
+zip-url  = "zip" [ ":" zip-path ]
+zip-path = *( pchar / "/" )
 ```
 
 with
 
 ```abnf
-zip-url         =  "zip" [ ":" [ "/" ] zip-path ]
-zip-path        =  [ pchar *( pchar / "/" ) ]
+zip-url  = "zip" [ ":" [ "/" ] zip-path ]
+zip-path = [ pchar *( pchar / "/" ) ]
 ```
 
 - [ ] **Step 2: Update the zip prose** — in `schemes/zip.md` replace the
@@ -86,17 +86,17 @@ leading slash is invalid.
 - [ ] **Step 3: Tighten the zarr grammar** — in `schemes/zarr.md` replace
 
 ```abnf
-zarr-url        =  zarr-scheme [ ":" zarr-path ]
-zarr-scheme     =  "zarr" / "zarr2" / "zarr3"
-zarr-path       =  *( pchar / "/" )
+zarr-url    = zarr-scheme [ ":" zarr-path ]
+zarr-scheme = "zarr" / "zarr2" / "zarr3"
+zarr-path   = *( pchar / "/" )
 ```
 
 with
 
 ```abnf
-zarr-url        =  zarr-scheme [ ":" [ "/" ] zarr-path ]
-zarr-scheme     =  "zarr" / "zarr2" / "zarr3"
-zarr-path       =  [ pchar *( pchar / "/" ) ]
+zarr-url    = zarr-scheme [ ":" [ "/" ] zarr-path ]
+zarr-scheme = "zarr" / "zarr2" / "zarr3"
+zarr-path   = [ pchar *( pchar / "/" ) ]
 ```
 
 and insert this paragraph directly after the existing paragraph "The `zarr2:`
