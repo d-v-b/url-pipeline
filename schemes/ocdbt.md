@@ -56,7 +56,8 @@ either `file` or `directory`.
 
 - `file:///path/to/repo.ocdbt/|ocdbt:/path/within/repo`
 
-  Equivalent to `ocdbt:path/within/repo`; the leading `/` is ignored.
+  Equivalent to `file:///path/to/repo.ocdbt/|ocdbt:path/within/repo`; the
+  leading `/` is ignored.
 
 - `file:///path/to/repo.ocdbt/|ocdbt://v123/`
 
