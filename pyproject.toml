@@ -10,6 +10,7 @@ dev = [
   "abnf>=2.4.0",
   "dprint-py>=0.50.2.0",
   "pre-commit>=4.4.0",
+  "pytest>=8.4",
   "ruff>=0.14.4",
   "ty>=0.0.1a27",
 ]
@@ -26,3 +27,7 @@ select = [
 
 [tool.ruff.format]
 docstring-code-format = true
+
+[tool.pytest.ini_options]
+pythonpath = ["scripts"]
+testpaths = ["tests"]

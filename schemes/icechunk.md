@@ -126,6 +126,12 @@ b32char         =  DIGIT ; base32 crockford
   `4N0217AZA4VNPYD0HR0G` snapshot of the Icechunk repository at the local
   filesystem path `/path/to/repo.zarr.icechunk/`.
 
+## Invalid examples
+
+- `file:///path/to/repo.zarr.icechunk/|icechunk://main/`
+
+  Invalid: the ref must be `branch.<name>`, `tag.<name>`, or a snapshot id.
+
 ## Resource kind
 
 If the path is empty or ends with `/`, the resultant resource kind is known

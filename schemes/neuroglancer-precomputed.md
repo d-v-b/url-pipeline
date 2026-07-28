@@ -38,6 +38,12 @@ The resultant resource kind may be either `array` or `other`.
 
   Equivalent to the above.
 
+## Invalid examples
+
+- `file:///tmp/dataset.precomputed/|neuroglancer-precomputed:x`
+
+  Invalid: the `neuroglancer-precomputed:` scheme does not accept a path.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/driver/neuroglancer_precomputed/index.html#json-TensorStoreUrl/neuroglancer-precomputed)

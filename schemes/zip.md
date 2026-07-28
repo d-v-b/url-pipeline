@@ -15,12 +15,12 @@ the [file: URL scheme](./file.md)).
 
 ```abnf
 adapter-sub-url =/ zip-url
-zip-url         =  "zip" [ ":" zip-path ]
-zip-path        =  *( pchar / "/" )
+zip-url         =  "zip" [ ":" [ "/" ] zip-path ]
+zip-path        =  [ pchar *( pchar / "/" ) ]
 ```
 
-If the `zip-path` starts with a `/`, it is ignored. More than one leading slash
-is invalid.
+An optional leading `/` before the `<zip-path>` is ignored. More than one
+leading slash is invalid.
 
 ## Examples
 
@@ -35,14 +35,24 @@ is invalid.
 
 - `file:/path/to/archive.zip|zip:/path/to/file.txt`
 
-  This is equivalent to the example above; the initial `/` in
-  `/path/to/file.txt` is ignored.
+  Equivalent to `file:/path/to/archive.zip|zip:path/to/file.txt`; the leading
+  `/` is ignored.
+
+- `file:/path/to/archive.zip|zip:a`
+
+  Refers to the `a` entry of the ZIP archive.
 
 - `file:/path/to/outer.zip|zip:path/to/inner.zip|zip:path/to/file.txt`
 
   Refers to the `path/to/file.txt` entry of the nested ZIP archive contained as
   the `path/to/inner.zip` entry of the ZIP archive at the local filesystem path
   `/path/to/outer.zip`.
+
+## Invalid examples
+
+- `file:/path/to/archive.zip|zip://a`
+
+  Invalid: more than one leading slash before the `<zip-path>`.
 
 ## Resource kind
 

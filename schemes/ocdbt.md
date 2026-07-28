@@ -56,7 +56,8 @@ either `file` or `directory`.
 
 - `file:///path/to/repo.ocdbt/|ocdbt:/path/within/repo`
 
-  Equivalent to `ocdbt:path/within/repo`; the leading `/` is ignored.
+  Equivalent to `file:///path/to/repo.ocdbt/|ocdbt:path/within/repo`; the
+  leading `/` is ignored.
 
 - `file:///path/to/repo.ocdbt/|ocdbt://v123/`
 
@@ -91,6 +92,13 @@ either `file` or `directory`.
 
   Root directory of the earliest commit with
   `commit_time >= 2025-01-01T01:23:45.123456789Z`.
+
+## Invalid examples
+
+- `file:///path/to/repo.ocdbt/|ocdbt://main/`
+
+  Invalid: `main` is neither a version number (`v` followed by digits) nor a
+  commit timestamp.
 
 ## Implementations
 

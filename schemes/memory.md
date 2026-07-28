@@ -63,6 +63,12 @@ Otherwise, the resultant resource kind may be either `file` or `directory`.
 
   Equivalent to `memory:path/to/resource`.
 
+## Invalid examples
+
+- `memory:///path/to/resource`
+
+  Invalid: at most two `/` characters may follow `memory:`.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/kvstore/memory/index.html#json-KvStoreUrl/memory)

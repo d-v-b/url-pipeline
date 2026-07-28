@@ -56,6 +56,12 @@ Otherwise, the resultant resource kind may be either `file` or `directory`.
 
   Equivalent to the above.
 
+## Invalid examples
+
+- `s3+http://`
+
+  Invalid: the endpoint host is required.
+
 ## Implementations
 
 - [Neuroglancer](https://neuroglancer-docs.web.app/datasource/s3/index.html)

@@ -33,6 +33,12 @@ The resultant [data resource kind](../README.md#data-resource-kinds) is a
 
   Equivalent to the above.
 
+## Invalid examples
+
+- `file:/path/to/data.zstd|zstd:x`
+
+  Invalid: the `zstd:` scheme does not accept a path.
+
 ## Implementations
 
 None yet.

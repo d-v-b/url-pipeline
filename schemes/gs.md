@@ -55,6 +55,12 @@ Otherwise, the resultant resource kind may be either `file` or `directory`.
 
   Root of bucket with maximum-length name.
 
+## Invalid examples
+
+- `gs://`
+
+  Invalid: the bucket name is required.
+
 ## Implementations
 
 - [TensorStore](https://google.github.io/tensorstore/kvstore/gcs/index.html#json-KvStoreUrl/gcs)
